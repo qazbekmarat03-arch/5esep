@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Math Problems</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // MathJax Configuration
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+    </script>
+    <style>
+        /* Custom styles for better readability and feel */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .problem-card {
+            transition: box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+        .problem-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .solution {
+            transition: max-height 0.5s ease-in-out, opacity 0.5s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .solution.visible {
+            max-height: 500px; /* Adjust as needed */
+            opacity: 1;
+        }
+    </style>
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto px-4 py-8 md:py-12">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900">Кері тригонометриялық функциялар және периодтар</h1>
+            <p class="mt-2 text-lg text-gray-600">Интерактивті математикалық есептер жинағы</p>
+        </header>
+
+        <main id="problems-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Problems will be injected here by JavaScript -->
+        </main>
+
+    </div>
+
+    <script>
+        const problems = [
+            {
+                title: "№1",
+                question: "Есептеңіз: $\\arctan\\sqrt{3}$",
+                solution: "$\\arctan$ функциясының анықтамасы бойынша, тангенсі $\\sqrt{3}$-ке тең болатын бұрыш $\\frac{\\pi}{3}$-ке тең. <br> Жауабы: $\\frac{\\pi}{3}$"
+            },
+            {
+                title: "№2",
+                question: "Есептеңіз: $\\arccos(-\\frac{\\sqrt{3}}{2})-\\arcsin(-\\frac{1}{2})$",
+                solution: "1. Әр мүшенің мәнін табамыз: <br> $\\arccos(-\\frac{\\sqrt{3}}{2}) = \\pi - \\arccos(\\frac{\\sqrt{3}}{2}) = \\pi - \\frac{\\pi}{6} = \\frac{5\\pi}{6}$ <br> $\\arcsin(-\\frac{1}{2}) = -\\arcsin(\\frac{1}{2}) = -\\frac{\\pi}{6}$ <br> 2. Айырманы есептейміз: <br> $\\frac{5\\pi}{6} - (-\\frac{\\pi}{6}) = \\frac{5\\pi + \\pi}{6} = \\frac{6\\pi}{6} = \\pi$"
+            },
+            {
+                title: "№3",
+                question: "Есептеңіз: $\\frac{1}{3}\\arctan\\sqrt{3}+\\frac{1}{2}\\arctan(-\\frac{\\sqrt{3}}{3})$",
+                solution: "1. Арктангенстердің мәндерін табамыз: <br> $\\arctan\\sqrt{3} = \\frac{\\pi}{3}$ <br> $\\arctan(-\\frac{\\sqrt{3}}{3}) = -\\frac{\\pi}{6}$ <br> 2. Өрнекке қойып, есептейміз: <br> $\\frac{1}{3} \\cdot \\frac{\\pi}{3} + \\frac{1}{2} \\cdot (-\\frac{\\pi}{6}) = \\frac{\\pi}{9} - \\frac{\\pi}{12}$ <br> 3. Ортақ бөлімге келтіреміз: <br> $\\frac{4\\pi - 3\\pi}{36} = \\frac{\\pi}{36}$"
+            },
+            {
+                title: "№4",
+                question: "Есептеңіз: $\\arccos(-\\frac{1}{2})-\\arcsin\\frac{\\sqrt{3}}{2}$",
+                solution: "1. Әр мүшенің мәнін табамыз: <br> $\\arccos(-\\frac{1}{2}) = \\frac{2\\pi}{3}$ <br> $\\arcsin\\frac{\\sqrt{3}}{2} = \\frac{\\pi}{3}$ <br> 2. Айырманы есептейміз: <br> $\\frac{2\\pi}{3} - \\frac{\\pi}{3} = \\frac{\\pi}{3}$ <br> 3. Радиананды градусқа айналдырамыз: <br> $\\frac{\\pi}{3} = \\frac{180^{\\circ}}{3} = 60^{\\circ}$"
+            },
+            {
+                title: "№5",
+                question: "Есептеңіз: $\\cos(\\arctan(-\\sqrt{3}))$",
+                solution: "1. Алдымен ішкі функцияның мәнін табамыз: <br> $\\alpha = \\arctan(-\\sqrt{3}) = -\\frac{\\pi}{3}$ <br> 2. Енді косинустың мәнін есептейміз: $\\cos(-\\frac{\\pi}{3})$ <br> 3. Косинус жұп функция болғандықтан: $\\cos(\\frac{\\pi}{3}) = \\frac{1}{2} = 0.5$"
+            },
+            {
+                title: "№6",
+                question: "Есептеңіз: $\\sin(\\arccos(-\\frac{1}{2})-\\arctan(-\\frac{1}{\\sqrt{3}}))$",
+                solution: "1. Жақша ішіндегі әр функцияның мәнін табамыз: <br> $\\arccos(-\\frac{1}{2}) = \\frac{2\\pi}{3}$ <br> $\\arctan(-\\frac{1}{\\sqrt{3}}) = -\\frac{\\pi}{6}$ <br> 2. Мәндерді орнына қойып, айырманы есептейміз: <br> $\\frac{2\\pi}{3} - (-\\frac{\\pi}{6}) = \\frac{4\\pi}{6} + \\frac{\\pi}{6} = \\frac{5\\pi}{6}$ <br> 3. Синустың мәнін табамыз: $\\sin(\\frac{5\\pi}{6}) = \\frac{1}{2}$"
+            },
+            {
+                title: "№7",
+                question: "Есептеңіз: $\\tan^{2}(\\frac{3\\pi}{2}-\\arccos(-\\frac{\\sqrt{3}}{2}))$",
+                solution: "1. Келтіру формуласын қолданамыз: $\\tan(\\frac{3\\pi}{2} - \\alpha) = \\cot(\\alpha)$. <br> Өрнек мына түрге келеді: $\\cot^2(\\arccos(-\\frac{\\sqrt{3}}{2}))$. <br> 2. Ішкі функцияның мәнін табайық: $\\alpha = \\arccos(-\\frac{\\sqrt{3}}{2}) = \\frac{5\\pi}{6}$. <br> 3. Енді котангенстің мәнін есептейміз: $\\cot(\\frac{5\\pi}{6}) = -\\sqrt{3}$. <br> 4. Нәтижені квадраттаймыз: $(-\\sqrt{3})^2 = 3$."
+            },
+            {
+                title: "№8",
+                question: "Өрнектің мәнін табыңыз: $\\sin(\\arccos\\frac{2}{3})$",
+                solution: "1. $\\alpha = \\arccos\\frac{2}{3}$ деп белгілейік. Онда $\\cos\\alpha = \\frac{2}{3}$. <br> 2. Негізгі тригонометриялық тепе-теңдікті қолданамыз: $\\sin^2\\alpha + \\cos^2\\alpha = 1$. <br> 3. Осыдан синусты табамыз: <br> $\\sin\\alpha = \\sqrt{1 - \\cos^2\\alpha} = \\sqrt{1 - (\\frac{2}{3})^2}$ <br> 4. Есептейміз: $\\sqrt{1 - \\frac{4}{9}} = \\sqrt{\\frac{5}{9}} = \\frac{\\sqrt{5}}{3}$."
+            },
+            {
+                title: "№9",
+                question: "Өрнектің мәнін табыңыз: $\\sin(\\pi-\\arcsin\\frac{2}{7})$",
+                solution: "1. Келтіру формуласын қолданамыз: $\\sin(\\pi - x) = \\sin(x)$. <br> Сонда өрнек $\\sin(\\arcsin\\frac{2}{7})$ болады. <br> 2. $\\sin(\\arcsin(a)) = a$ формуласы бойынша: $\\sin(\\arcsin\\frac{2}{7}) = \\frac{2}{7}$."
+            },
+            {
+                title: "№10",
+                question: "Өрнектің мәнін табыңыз: $\\cos(\\arctan(-2))$",
+                solution: "1. $\\alpha = \\arctan(-2)$ деп белгілейік, олай болса $\\tan\\alpha = -2$. <br> 2. $1 + \\tan^2\\alpha = \\frac{1}{\\cos^2\\alpha}$ формуласын қолданамыз. <br> $1 + (-2)^2 = \\frac{1}{\\cos^2\\alpha} \\implies 5 = \\frac{1}{\\cos^2\\alpha}$ <br> $\\cos^2\\alpha = \\frac{1}{5}$. <br> 3. $\\arctan$ мәндері $(-\\pi/2, \\pi/2)$ аралығында жатады, және $\\tan\\alpha$ теріс болғандықтан, $\\alpha$ IV ширекте, онда косинус оң болады. <br> Сондықтан, $\\cos\\alpha = \\sqrt{\\frac{1}{5}} = \\frac{1}{\\sqrt{5}} = \\frac{\\sqrt{5}}{5}$."
+            },
+            {
+                title: "№11",
+                question: "Өрнектің мәнін табыңыз: $\\sqrt{21}\\tan(\\arcsin\\frac{2}{3})$",
+                solution: "1. $\\alpha = \\arcsin\\frac{2}{3}$ деп белгілейік. Онда $\\sin\\alpha = \\frac{2}{3}$. <br> 2. Косинусты табамыз: $\\cos\\alpha = \\sqrt{1-\\sin^2\\alpha} = \\sqrt{1 - (\\frac{2}{3})^2} = \\sqrt{\\frac{5}{9}} = \\frac{\\sqrt{5}}{3}$. <br> 3. Тангенсті табамыз: $\\tan\\alpha = \\frac{\\sin\\alpha}{\\cos\\alpha} = \\frac{2/3}{\\sqrt{5}/3} = \\frac{2}{\\sqrt{5}}$. <br> 4. Өрнектің мәнін есептейміз: $\\sqrt{21} \\cdot \\tan\\alpha = \\sqrt{21} \\cdot \\frac{2}{\\sqrt{5}} = \\frac{2\\sqrt{21}}{\\sqrt{5}}$."
+            },
+            {
+                title: "№12",
+                question: "Өрнектің мәнін табыңыз: $\\sqrt{5}\\cot(\\arcsin\\frac{2}{7})$",
+                solution: "1. $\\alpha = \\arcsin\\frac{2}{7}$ деп белгілейік. Онда $\\sin\\alpha = \\frac{2}{7}$. <br> 2. Косинусты табамыз: $\\cos\\alpha = \\sqrt{1 - (\\frac{2}{7})^2} = \\sqrt{1 - \\frac{4}{49}} = \\sqrt{\\frac{45}{49}} = \\frac{3\\sqrt{5}}{7}$. <br> 3. Котангенсті табамыз: $\\cot\\alpha = \\frac{\\cos\\alpha}{\\sin\\alpha} = \\frac{3\\sqrt{5}/7}{2/7} = \\frac{3\\sqrt{5}}{2}$. <br> 4. Өрнектің мәнін есептейміз: $\\sqrt{5} \\cdot \\cot\\alpha = \\sqrt{5} \\cdot \\frac{3\\sqrt{5}}{2} = \\frac{3 \\cdot 5}{2} = 7.5$."
+            },
+            {
+                title: "№13",
+                question: "Өрнектің мәнін табыңыз: $\\cos(2\\arcsin\\frac{4}{5})$",
+                solution: "1. Қос бұрыштың косинусы формуласын қолданамыз: $\\cos(2x) = 1 - 2\\sin^2(x)$. <br> 2. Бұл формуланы біздің есепке қолданамыз: $\\cos(2\\arcsin\\frac{4}{5}) = 1 - 2\\sin^2(\\arcsin\\frac{4}{5})$. <br> 3. $\\sin(\\arcsin a) = a$ екенін ескеріп, есептейміз: <br> $1 - 2(\\frac{4}{5})^2 = 1 - 2(\\frac{16}{25}) = 1 - \\frac{32}{25} = -\\frac{7}{25}$."
+            },
+            {
+                title: "№14",
+                question: "Өрнектің мәнін табыңыз: $\\sin(2\\arcsin(-\\frac{1}{3}))$",
+                solution: "1. Қос бұрыштың синусы формуласын қолданамыз: $\\sin(2x) = 2\\sin(x)\\cos(x)$. <br> 2. $\\alpha = \\arcsin(-\\frac{1}{3})$ деп белгілейік. Онда $\\sin\\alpha = -\\frac{1}{3}$. <br> 3. Косинусты табамыз: $\\cos\\alpha = \\sqrt{1 - \\sin^2\\alpha} = \\sqrt{1 - (-\\frac{1}{3})^2} = \\sqrt{\\frac{8}{9}} = \\frac{2\\sqrt{2}}{3}$. <br> 4. Формулаға қойып есептейміз: <br> $\\sin(2\\alpha) = 2 \\cdot (-\\frac{1}{3}) \\cdot (\\frac{2\\sqrt{2}}{3}) = -\\frac{4\\sqrt{2}}{9}$."
+            },
+            {
+                title: "№15",
+                question: "Өрнектің мәнін табыңыз: $\\sin(\\frac{\\pi}{2}-2\\arctan(0.28))$",
+                solution: "1. Келтіру формуласын қолданамыз: $\\sin(\\frac{\\pi}{2}-x) = \\cos(x)$. Өрнек мына түрге келеді: $\\cos(2\\arctan(0.28))$. <br> 2. $t = \\tan(\\alpha)$ деп алып, $\\cos(2\\alpha) = \\frac{1-t^2}{1+t^2}$ формуласын қолданамыз. <br> 3. Біздің жағдайда $t = \\tan(\\arctan(0.28)) = 0.28 = \\frac{7}{25}$. <br> 4. Формулаға $t$ мәнін қоямыз: $\\frac{1 - (\\frac{7}{25})^2}{1 + (\\frac{7}{25})^2} = \\frac{1 - \\frac{49}{625}}{1 + \\frac{49}{625}} = \\frac{576/625}{674/625} = \\frac{288}{337}$."
+            },
+            {
+                title: "№16",
+                question: "Өрнектің мәнін табыңыз: $\\cos^{2}(\\frac{1}{2}\\arcsin\\frac{3}{5})-\\sin^{2}(\\frac{1}{2}\\arcsin\\frac{3}{5})$",
+                solution: "1. Қос бұрыштың косинусы формуласын қолданамыз: $\\cos^2(x) - \\sin^2(x) = \\cos(2x)$. <br> 2. Өрнекке қолданамыз: $\\cos(2 \\cdot (\\frac{1}{2}\\arcsin\\frac{3}{5})) = \\cos(\\arcsin\\frac{3}{5})$. <br> 3. $\\alpha = \\arcsin\\frac{3}{5}$ деп белгілесек, $\\sin\\alpha = \\frac{3}{5}$. <br> 4. Косинусты табамыз: $\\cos\\alpha = \\sqrt{1-\\sin^2\\alpha} = \\sqrt{1 - (\\frac{3}{5})^2} = \\sqrt{\\frac{16}{25}} = \\frac{4}{5} = 0.8$."
+            },
+            {
+                title: "№17",
+                question: "Өрнектің мәнін табыңыз: $\\tan^{2}(\\arccos(-\\frac{1}{4}))$",
+                solution: "1. $\\alpha = \\arccos(-\\frac{1}{4})$ деп белгілейік, олай болса $\\cos\\alpha = -\\frac{1}{4}$. <br> 2. $1 + \\tan^2\\alpha = \\frac{1}{\\cos^2\\alpha}$ формуласынан $\\tan^2\\alpha$-ны табамыз: <br> $\\tan^2\\alpha = \\frac{1}{\\cos^2\\alpha} - 1 = \\frac{1}{(-\\frac{1}{4})^2} - 1$. <br> 3. Есептейміз: $\\frac{1}{1/16} - 1 = 16 - 1 = 15$."
+            },
+            {
+                title: "№18",
+                question: "Өрнектің мәнін табыңыз: $\\sin(\\arcsin\\frac{3}{5}+\\arcsin\\frac{4}{5})$",
+                solution: "1. $\\alpha = \\arcsin\\frac{3}{5}$ және $\\beta = \\arcsin\\frac{4}{5}$ болсын. Егер $x^2+y^2=1$ болса, $\\arcsin x + \\arcsin y = \\frac{\\pi}{2}$ болады. <br> 2. Тексерейік: $(\\frac{3}{5})^2 + (\\frac{4}{5})^2 = \\frac{9}{25} + \\frac{16}{25} = 1$. <br> 3. Демек, $\\arcsin\\frac{3}{5} + \\arcsin\\frac{4}{5} = \\frac{\\pi}{2}$. <br> 4. Сонда $\\sin(\\frac{\\pi}{2}) = 1$."
+            },
+            {
+                title: "№19",
+                question: "Өрнектің мәнін табыңыз: $\\text{arccot}\\frac{1}{5}+\\text{arccot}\\frac{2}{3}$",
+                solution: "1. $\\alpha = \\text{arccot}\\frac{1}{5}$ және $\\beta = \\text{arccot}\\frac{2}{3}$ деп белгілейік. <br> 2. Котангенстердің қосындысының формуласын қолданамыз: $\\cot(\\alpha+\\beta) = \\frac{\\cot\\alpha\\cot\\beta - 1}{\\cot\\alpha+\\cot\\beta}$. <br> 3. Мәндерді орнына қоямыз: $\\frac{\\frac{1}{5} \\cdot \\frac{2}{3} - 1}{\\frac{1}{5} + \\frac{2}{3}} = \\frac{\\frac{2}{15} - 1}{\\frac{13}{15}} = \\frac{-13/15}{13/15} = -1$. <br> 4. $\\cot(\\alpha+\\beta) = -1$ болса, $\\alpha+\\beta = \\frac{3\\pi}{4}$ (себебі $\\alpha, \\beta$ бірінші ширекте, қосындысы $(0, \\pi)$ аралығында)."
+            },
+            {
+                title: "№20",
+                question: "Өрнектің мәнін есептеңіз: $\\arcsin(\\cos 154^{\\circ})$",
+                solution: "1. Келтіру формуласын қолданамыз: $\\cos(x) = \\sin(90^\\circ - x)$. <br> $\\cos(154^\\circ) = \\sin(90^\\circ - 154^\\circ) = \\sin(-64^\\circ)$. <br> 2. Өрнекке қоямыз: $\\arcsin(\\sin(-64^\\circ))$. <br> 3. $\\arcsin$ мәндер облысы $[-90^\\circ, 90^\\circ]$. $-64^\\circ$ осы аралыққа кіретіндіктен, жауабы: $-64^\\circ$. <br> (Ескерту: PDF нұсқалары қате болуы мүмкін)."
+            },
+            {
+                title: "№21",
+                question: "Өрнектің мәнін табыңыз: $\\arccos(\\cos 4)$",
+                solution: "1. $\\arccos$ функциясының мәндер облысы $[0, \\pi] \\approx [0, 3.14]$. <br> 2. $4$ саны бұл аралыққа кірмейді. $\\cos(x) = \\cos(2\\pi-x)$ формуласын қолданамыз. <br> 3. $2\\pi-4$ мәнін тексерейік: $2 \\cdot 3.14 - 4 = 2.28$. <br> 4. $2.28$ саны $[0, 3.14]$ аралығына кіреді. Сондықтан жауабы: $2\\pi - 4$."
+            },
+             {
+                title: "№23",
+                question: "Есептеңіз: $\\arctan(\\tan 18)$",
+                solution: "1. $\\arctan$ мәндер облысы $(-\\pi/2, \\pi/2) \\approx (-1.57, 1.57)$. <br> 2. $18$ саны бұл аралыққа кірмейді. Тангенс периоды $\\pi$ болғандықтан, $18 - k\\pi$ мәнін іздейміз. <br> 3. $k=6$ деп аламыз: $18 - 6\\pi \\approx 18 - 18.85 = -0.85$. Бұл мән аралыққа кіреді. <br> Сондықтан жауабы: $18 - 6\\pi$."
+            },
+            {
+                title: "№24",
+                question: "Есептеңіз: $\\arcsin(\\sin 5)$",
+                solution: "1. $\\arcsin$ функциясының мәндер облысы $[-\\pi/2, \\pi/2] \\approx [-1.57, 1.57]$. <br> 2. $5$ саны бұл аралыққа кірмейді. $y = \\arcsin(\\sin x)$ функциясы үшін $x \\in [3\\pi/2, 5\\pi/2]$ болса, $y = x - 2\\pi$ болады. <br> 3. $3\\pi/2 \\approx 4.71$, сондықтан $5$ осы аралыққа кіреді. <br> 4. Жауабы: $5 - 2\\pi$. <br> (Ескерту: PDF нұсқалары қате болуы мүмкін)."
+            },
+            {
+                title: "№25",
+                question: "Функцияның ең кіші оң периодын табыңыз: $y=\\frac{1}{2}\\sin\\frac{x}{4}$",
+                solution: "1. $y = A\\sin(kx+b)$ функциясының периоды $T = \\frac{2\\pi}{|k|}$ формуласымен анықталады. <br> 2. Біздің жағдайда $k = \\frac{1}{4}$. <br> 3. Формулаға қойып есептейміз: $T = \\frac{2\\pi}{|1/4|} = 8\\pi$."
+            },
+            {
+                title: "№26",
+                question: "Функцияның ең кіші оң периодын табыңыз: $y=3\\tan(1.5x)$",
+                solution: "1. $y = A\\tan(kx+b)$ функциясының периоды $T = \\frac{\\pi}{|k|}$ формуласымен анықталады. <br> 2. Біздің жағдайда $k = 1.5 = \\frac{3}{2}$. <br> 3. Формулаға қойып есептейміз: $T = \\frac{\\pi}{|3/2|} = \\frac{2\\pi}{3}$."
+            },
+            {
+                title: "№27",
+                question: "Функцияның ең кіші оң периодын табыңыз: $y=\\cot(\\frac{2x-\\pi}{5})$",
+                solution: "1. $y = A\\cot(kx+b)$ функциясының периоды $T = \\frac{\\pi}{|k|}$ формуласымен анықталады. <br> 2. Функцияны түрлендірсек: $y=\\cot(\\frac{2x}{5}-\\frac{\\pi}{5})$. Мұнда $k = \\frac{2}{5}$. <br> 3. Формулаға қоямыз: $T = \\frac{\\pi}{|2/5|} = \\frac{5\\pi}{2}$."
+            },
+            {
+                title: "№28",
+                question: "$y=\\cos(\\pi x)$ функциясының ең кіші оң периодын табыңыз:",
+                solution: "1. $y = A\\cos(kx+b)$ функциясының периоды $T = \\frac{2\\pi}{|k|}$ формуласымен анықталады. <br> 2. Біздің жағдайда $k = \\pi$. <br> 3. Формулаға қоямыз: $T = \\frac{2\\pi}{|\\pi|} = 2$."
+            },
+            {
+                title: "№29",
+                question: "$y=6-3\\cos^{2}(3-4x)$ функциясының ең кіші оң периодын табыңыз:",
+                solution: "1. Дәрежені төмендету формуласын қолданамыз: $\\cos^2(z) = \\frac{1+\\cos(2z)}{2}$. <br> 2. Функцияны түрлендіреміз: $y = 6 - 3 \\cdot \\frac{1+\\cos(2(3-4x))}{2} = \\frac{9}{2} - \\frac{3}{2}\\cos(6-8x)$. <br> 3. Период $\\cos(6-8x)$ мүшесіне байланысты. Мұнда $k=-8$. <br> 4. Периодты есептейміз: $T = \\frac{2\\pi}{|-8|} = \\frac{2\\pi}{8} = \\frac{\\pi}{4}$."
+            },
+            {
+                title: "№30",
+                question: "$y=\\cos x \\cos 3x$ функциясының ең кіші оң периодын табыңыз:",
+                solution: "1. Көбейтіндіні қосындыға түрлендіреміз: $\\cos\\alpha\\cos\\beta = \\frac{1}{2}(\\cos(\\alpha-\\beta) + \\cos(\\alpha+\\beta))$. <br> 2. $y = \\frac{1}{2}(\\cos(2x) + \\cos(4x))$. <br> 3. Әр қосылғыштың периодын табамыз: $T_1 = \\frac{2\\pi}{2} = \\pi$ және $T_2 = \\frac{2\\pi}{4} = \\frac{\\pi}{2}$. <br> 4. Жалпы период $T_1$ және $T_2$-нің ең кіші ортақ еселігіне тең: $T = EKOE(\\pi, \\frac{\\pi}{2}) = \\pi$."
+            },
+            {
+                title: "№31",
+                question: "$y=\\sin 4x+\\sin 3x$ функциясының ең кіші оң периодын көрсетіңіз:",
+                solution: "1. Қосылғыштардың периодтарын табамыз: $T_1 = \\frac{2\\pi}{4} = \\frac{\\pi}{2}$ және $T_2 = \\frac{2\\pi}{3}$. <br> 2. Жалпы период осы периодтардың ЕКОЕ-не тең. <br> $T = EKOE(\\frac{\\pi}{2}, \\frac{2\\pi}{3}) = \\frac{EKOE(1, 2) \\cdot \\pi}{EBOB(2, 3)} = \\frac{2\\pi}{1} = 2\\pi$."
+            },
+            {
+                title: "№32",
+                question: "$y=\sin 2x+\sin 3x+\sin 5x$ функциясының ең кіші оң периодын табыңыз:",
+                solution: "1. Әр қосылғыштың периодын табамыз: $T_1 = \\pi$, $T_2 = \\frac{2\\pi}{3}$, $T_3 = \\frac{2\\pi}{5}$. <br> 2. Жалпы период осы периодтардың ЕКОЕ-не тең. <br> $T = EKOE(\\pi, \\frac{2\\pi}{3}, \\frac{2\\pi}{5}) = \\frac{EKOE(1, 2, 2) \\cdot \\pi}{EBOB(1, 3, 5)} = 2\\pi$."
+            }
+        ];
+
+        const container = document.getElementById('problems-container');
+
+        problems.forEach((prob, index) => {
+            // Create card element
+            const card = document.createElement('div');
+            card.className = 'problem-card bg-white rounded-lg shadow-md p-6 flex flex-col';
+
+            // Card content
+            card.innerHTML = `
+                <div class="flex-grow">
+                    <h2 class="text-xl font-bold text-indigo-600 mb-3">${prob.title}</h2>
+                    <p class="text-gray-700 text-lg mb-4">${prob.question}</p>
+                </div>
+                <div class="mt-auto">
+                    <button class="toggle-solution-btn w-full bg-indigo-500 text-white font-semibold py-2 px-4 rounded-md hover:bg-indigo-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-150 ease-in-out">
+                        Шешімін көрсету
+                    </button>
+                    <div class="solution mt-4 pt-4 border-t border-gray-200 text-green-700 font-semibold">
+                        <p>${prob.solution}</p>
+                    </div>
+                </div>
+            `;
+            
+            container.appendChild(card);
+        });
+        
+        // Add event listeners after all cards are created
+        document.querySelectorAll('.toggle-solution-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const solutionDiv = button.nextElementSibling;
+                solutionDiv.classList.toggle('visible');
+                if (solutionDiv.classList.contains('visible')) {
+                    button.textContent = 'Шешімін жасыру';
+                } else {
+                    button.textContent = 'Шешімін көрсету';
+                }
+                // Re-render MathJax for the revealed solution
+                MathJax.typesetPromise([solutionDiv]);
+            });
+        });
+
+    </script>
+</body>
+</html>
+
